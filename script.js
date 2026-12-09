@@ -326,3 +326,38 @@ $$(".chip").forEach((chip) => chip.addEventListener("click", () => setTimeout(()
   if (!b) return;
   b.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); const h = document.querySelector(".logo"); if (h) h.focus({ preventScroll: true }); });
 })();
+
+// Motion pass: showreel video, tilt cards, magnetic buttons
+(() => {
+  const v = document.getElementById("motionVid"), b = document.getElementById("motionBtn");
+  if (v && b) {
+    let userPaused = false;
+    const setBtn = () => { b.textContent = v.paused ? "▶" : "❚❚"; b.setAttribute("aria-label", v.paused ? "Play video" : "Pause video"); };
+    if (!reduce && "IntersectionObserver" in window) {
+      v.preload = "auto";
+      new IntersectionObserver(([en]) => {
+        if (en.isIntersecting && !userPaused) v.play().then(setBtn).catch(() => {});
+        else { v.pause(); setBtn(); }
+      }, { threshold: 0.4 }).observe(v);
+    }
+    b.addEventListener("click", () => { if (v.paused) { userPaused = false; v.play(); } else { userPaused = true; v.pause(); } setBtn(); });
+    setBtn();
+  }
+  if (reduce || !matchMedia("(hover: hover)").matches) return;
+  $$(".grid .card, .case-card, .plan, .post-card").forEach((el) => {
+    el.setAttribute("data-tilt", "");
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+  $$(".btn-primary").forEach((el) => {
+    el.setAttribute("data-mag", "");
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 8}px, ${((e.clientY - r.top) / r.height - .5) * 6}px)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+})();

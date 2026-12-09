@@ -1061,3 +1061,21 @@ html[lang="ta"] h2,html[lang="ta"] h3{line-height:1.35;letter-spacing:0}
 /* preloader watermark: smaller, centred in the free space above the counter */
 .preloader::before { width: min(34vmin, 240px); top: 40%; opacity: .09; }
 @keyframes plMark { from { transform: translate(-50%, -50%) scale(.97); } to { transform: translate(-50%, -50%) scale(1.03); } }
+
+/* ---- Motion pass: video section + image animation ---- */
+.vid-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.vid-copy p { color: var(--muted, #555); max-width: 44ch; margin: 14px 0 24px; }
+.vid-frame { position: relative; border-radius: 28px; overflow: hidden; border: 2px solid var(--ink); aspect-ratio: 16 / 9; background: var(--ink); box-shadow: 10px 10px 0 var(--accent); }
+.vid-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vid-btn { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--ink); font-size: 12px; cursor: pointer; transition: transform .25s var(--ease); }
+.vid-btn:hover { transform: scale(1.1); }
+@media (max-width: 860px) { .vid-grid { grid-template-columns: 1fr; } .vid-frame { box-shadow: 6px 6px 0 var(--accent); } }
+.frame img, .pimg img { transition: transform 1.2s var(--ease), filter .6s var(--ease); }
+.frame:hover img { filter: saturate(1.08); }
+[data-tilt] { transform-style: preserve-3d; transition: transform .35s var(--ease); will-change: transform; }
+.btn[data-mag] { transition: transform .3s var(--ease), background-color .2s, color .2s; }
+.reveal-img { position: relative; }
+.reveal-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); transform: translateX(-120%); pointer-events: none; }
+.reveal-img.in::after { animation: shine 1.4s .5s var(--ease) 1 forwards; }
+@keyframes shine { to { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .reveal-img.in::after { animation: none; display: none; } [data-tilt], .btn[data-mag] { transform: none !important; } }
