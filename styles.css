@@ -1079,3 +1079,13 @@ html[lang="ta"] h2,html[lang="ta"] h3{line-height:1.35;letter-spacing:0}
 .reveal-img.in::after { animation: shine 1.4s .5s var(--ease) 1 forwards; }
 @keyframes shine { to { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .reveal-img.in::after { animation: none; display: none; } [data-tilt], .btn[data-mag] { transform: none !important; } }
+
+/* ---- Motion pass 2: background video band + marquee ---- */
+.band-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22; z-index: 0; }
+.band-in { z-index: 1; }
+.marquee { overflow: hidden; border-block: 2px solid var(--ink); background: var(--ink); color: #fff; padding: 14px 0; }
+.marquee-track { display: flex; width: max-content; gap: 44px; animation: marq 28s linear infinite; font-weight: 700; font-size: clamp(1rem, 2vw, 1.35rem); letter-spacing: .02em; white-space: nowrap; }
+.marquee-track span::after { content: "✦"; margin-left: 44px; color: #FFD166; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }

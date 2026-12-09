@@ -361,3 +361,11 @@ $$(".chip").forEach((chip) => chip.addEventListener("click", () => setTimeout(()
     el.addEventListener("pointerleave", () => { el.style.transform = ""; });
   });
 })();
+
+// Background videos play only while visible
+(() => {
+  const vids = $$("[data-bgvid]");
+  if (!vids.length || reduce || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.preload = "auto"; e.target.play().catch(() => {}); } else e.target.pause(); }), { threshold: 0.2 });
+  vids.forEach((v) => io.observe(v));
+})();
