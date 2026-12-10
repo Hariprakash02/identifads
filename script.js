@@ -66,7 +66,7 @@ if ("IntersectionObserver" in window) {
 // Scroll-linked effects: progress bar, header, parallax, sticky CTA
 const hx = $("[data-hx]");
 const hxPacks = hx ? $$(".hx-pack", hx) : [], hxWords = hx ? $$(".hx-word", hx) : [], hxFl = hx ? $$(".hx-fl", hx) : [];
-const hxBg = ["#EAF2FF", "#FFEDF0", "#F5F5F7", "#E8F7EF"];
+const hxBg = ["#E2E8F0", "#CCFBF1", "#F1F5F9", "#ECFEFF"];
 const reel = $("#reel-frame");
 const bar = $("#progress"), header = $("#header"), sticky = $("#fab"), toTop = $("#toTop");
 const shapes = $$("[data-speed]");
