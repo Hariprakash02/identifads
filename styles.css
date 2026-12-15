@@ -1549,3 +1549,8 @@ body:has(.doc-hero, .post-hero, .page-hero, .hx) .header { margin-bottom: -74px;
 }
 @keyframes plHit { to { fill: #2DD4BF; } }
 @keyframes plAd { to { transform: scale(1); opacity: 1; } }
+
+/* v11: new lens wordmark — no collapsing to the mark */
+.header .logo { --lh: 34px; width: calc(var(--lh) * 4.73); }
+.header.scrolled .logo { width: calc(var(--lh) * 4.73); }
+@media (max-width: 420px) { .header .logo { --lh: 30px; } }
