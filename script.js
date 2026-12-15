@@ -5,7 +5,8 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Preloader counter
 const pl = $("#preloader");
 function ready() { document.body.classList.add("ready"); if (pl) setTimeout(() => pl.remove(), 1000); }
-let plSeen = false; try { plSeen = sessionStorage.getItem("plSeen") === "1"; sessionStorage.setItem("plSeen", "1"); } catch (e) {}
+// show on every fresh visit or reload of the homepage; skip only when arriving from another page of this site
+let plSeen = false; try { plSeen = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
 if (pl && !reduce && !plSeen) {
   const num = $("#plNum"), plBar = $("#plBar"), t0 = performance.now(), dur = 7500;
   const step = (t) => {
