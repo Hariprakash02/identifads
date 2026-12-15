@@ -1632,3 +1632,16 @@ body:has(.doc-hero, .post-hero, .page-hero, .hx) .header { margin-bottom: -74px;
 @keyframes pl5Blink { 50% { opacity: 0; } }
 @keyframes pl5In { to { opacity: 1; transform: none; } }
 @keyframes pl5Ad { to { opacity: 1; transform: none; } }
+
+/* ---- v16: loading screen 6 — an audience funnel: a crowd falls in, the wrong people are filtered out, the right ones land as leads with ads ---- */
+.pl6-scene { width: min(70vw, 300px); }
+.pl6-scene svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pl6-funnel { fill: rgba(94,234,212,.07); stroke: #5EEAD4; stroke-width: 3; stroke-linejoin: round; }
+.pl6-filter { stroke: #5EEAD4; stroke-width: 2; stroke-dasharray: 4 6; opacity: .6; }
+.pl6-tray { fill: rgba(245,205,122,.08); stroke: rgba(245,205,122,.55); stroke-width: 2; }
+.pl6-d { fill: #5EEAD4; opacity: 0; animation: pl6Drop 1.2s cubic-bezier(.4,.1,.6,1) forwards; }
+.pl6-d.m { animation-name: pl6Match; }
+.pl6-chip { transform-box: fill-box; transform-origin: 20% 100%; transform: scale(0); animation: plAd .4s cubic-bezier(.2,1.4,.4,1) forwards; }
+@keyframes pl6Drop { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 55% { opacity: 1; transform: translate(calc(var(--n) * .9), 100px); } 78% { opacity: 0; transform: translate(var(--n), 128px) scale(.4); } 100% { opacity: 0; transform: translate(var(--n), 128px) scale(.4); } }
+@keyframes pl6Match { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 52% { opacity: 1; fill: #5EEAD4; transform: translate(calc(var(--n) * .9), 100px) scale(1); } 62% { fill: #F5CD7A; transform: translate(var(--n), 124px) scale(1.5); } 100% { opacity: 1; fill: #F5CD7A; transform: translate(var(--f), 192px) scale(1.5); } }
+.pl6-d { transform-box: fill-box; transform-origin: center; }
