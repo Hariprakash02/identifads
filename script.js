@@ -8,7 +8,7 @@ function ready() { document.body.classList.add("ready"); if (pl) setTimeout(() =
 // show on every fresh visit or reload of the homepage; skip only when arriving from another page of this site
 let plSeen = false; try { plSeen = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
 if (pl && !reduce && !plSeen) {
-  const num = $("#plNum"), plBar = $("#plBar"), t0 = performance.now(), dur = 7500;
+  const num = $("#plNum"), plBar = $("#plBar"), t0 = performance.now(), dur = 4500;
   const step = (t) => {
     const p = Math.min((t - t0) / dur, 1), v = Math.round(p * 100);
     num.textContent = v; plBar.style.width = v + "%";
