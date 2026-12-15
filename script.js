@@ -12,7 +12,11 @@ if (pl && !reduce && !plSeen) {
     const p = Math.min((t - t0) / dur, 1), v = Math.round(p * 100);
     num.textContent = v; plBar.style.width = v + "%";
     if (p < 1) requestAnimationFrame(step);
-    else { pl.classList.add("done"); ready(); }
+    else {
+      // never close before the magnifier animation has finished
+      const lens = pl.querySelector(".pl8-lens"), anims = lens && lens.getAnimations ? lens.getAnimations() : [];
+      Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(() => { pl.classList.add("done"); ready(); });
+    }
   };
   requestAnimationFrame(step);
 } else { ready(); }
