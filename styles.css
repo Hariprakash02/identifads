@@ -1645,3 +1645,17 @@ body:has(.doc-hero, .post-hero, .page-hero, .hx) .header { margin-bottom: -74px;
 @keyframes pl6Drop { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 55% { opacity: 1; transform: translate(calc(var(--n) * .9), 100px); } 78% { opacity: 0; transform: translate(var(--n), 128px) scale(.4); } 100% { opacity: 0; transform: translate(var(--n), 128px) scale(.4); } }
 @keyframes pl6Match { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 52% { opacity: 1; fill: #5EEAD4; transform: translate(calc(var(--n) * .9), 100px) scale(1); } 62% { fill: #F5CD7A; transform: translate(var(--n), 124px) scale(1.5); } 100% { opacity: 1; fill: #F5CD7A; transform: translate(var(--f), 192px) scale(1.5); } }
 .pl6-d { transform-box: fill-box; transform-origin: center; }
+
+/* ---- v17: loading screen 7 — a magnet pulls the right people out of the crowd, an ad pops ---- */
+.pl7-scene { width: min(70vw, 300px); }
+.pl7-scene svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pl7-magnet { fill: none; stroke: #5EEAD4; stroke-width: 16; stroke-linecap: butt; }
+.pl7-tip { fill: none; stroke: #F5CD7A; stroke-width: 16; }
+.pl7-field { fill: none; stroke: #5EEAD4; stroke-width: 2.5; stroke-linecap: round; opacity: 0; transform-box: view-box; transform-origin: 120px 76px; animation: pl7Field 1.3s ease-out infinite; }
+.pl7-g, .pl7-m { fill: #2A3A52; transform-box: fill-box; transform-origin: center; }
+.pl7-g { animation: pl7Float 1.6s ease-in-out infinite alternate; }
+.pl7-m { animation: pl7Fly 1.05s cubic-bezier(.5,0,.3,1) forwards; }
+.pl7-ad { transform-box: fill-box; transform-origin: 0% 100%; transform: scale(0); animation: plAd .45s cubic-bezier(.2,1.4,.4,1) 1.85s forwards; }
+@keyframes pl7Field { 0% { opacity: .7; transform: scale(.55); } 100% { opacity: 0; transform: scale(1.45); } }
+@keyframes pl7Float { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+@keyframes pl7Fly { 0% { fill: #2A3A52; transform: translate(0, 0) scale(1); } 28% { fill: #5EEAD4; transform: translate(0, -4px) scale(1.3); } 100% { fill: #F5CD7A; transform: translate(var(--tx), var(--ty)) scale(1.35); } }
