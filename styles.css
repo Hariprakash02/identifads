@@ -1569,3 +1569,24 @@ body:has(.doc-hero, .post-hero, .page-hero, .hx) .header { margin-bottom: -74px;
 @keyframes pl2Gold { 60% { transform: scale(1.9); } to { fill: #F5CD7A; transform: scale(1.6); } }
 @keyframes pl2Scan { 0% { transform: rotate(-14deg) translateX(-18px); } 60% { transform: rotate(5deg) translateX(6px); } 100% { transform: rotate(0) translateX(0); } }
 @keyframes pl2Logo { to { opacity: 1; transform: none; } }
+
+/* ---- v13: loading screen 3 — radar sweep finds ideal customers, ad chips pop on the targets ---- */
+.pl3-radar { position: relative; width: min(66vw, 300px); aspect-ratio: 1; border-radius: 50%; background:
+  radial-gradient(circle, rgba(94,234,212,.5) 0 1.5px, transparent 2px),
+  repeating-radial-gradient(circle, transparent 0 calc(16.66% - 1px), rgba(94,234,212,.22) calc(16.66% - 1px) 16.66%);
+  border: 1px solid rgba(94,234,212,.35); box-shadow: 0 0 60px -10px rgba(45,212,191,.35), inset 0 0 40px rgba(45,212,191,.08); }
+.pl3-radar::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(rgba(94,234,212,.16), rgba(94,234,212,.16)) center / 1px 100% no-repeat, linear-gradient(rgba(94,234,212,.16), rgba(94,234,212,.16)) center / 100% 1px no-repeat; }
+.pl3-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(94,234,212,0) 0deg, rgba(94,234,212,0) 250deg, rgba(94,234,212,.5) 358deg, rgba(94,234,212,0) 360deg); animation: pl3Spin 1.15s linear 2; }
+.pl3-core { position: absolute; left: 50%; top: 50%; width: 22%; height: auto; transform: translate(-50%, -50%); border-radius: 22%; box-shadow: 0 0 0 6px rgba(7,13,24,.85); z-index: 2; }
+.pl3-b { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #5EEAD4; transform: scale(0); animation: pl3Pop .35s cubic-bezier(.2,1.5,.4,1) forwards; z-index: 1; }
+.pl3-b.t { animation: pl3Pop .35s cubic-bezier(.2,1.5,.4,1) forwards, pl3Gold .3s ease forwards; width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+.pl3-b .ping { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid #F5CD7A; opacity: 0; animation: pl3Ping 1s ease-out forwards; }
+.pl3-b .chip { position: absolute; left: 50%; bottom: 150%; width: 30px; height: 20px; margin-left: -6px; border-radius: 6px; background: #F5CD7A; transform: scale(0); transform-origin: 20% 100%; animation: plAd .4s cubic-bezier(.2,1.4,.4,1) forwards; }
+.pl3-b .chip::before, .pl3-b .chip::after { content: ""; position: absolute; left: 5px; height: 3px; border-radius: 2px; background: #0B1220; }
+.pl3-b .chip::before { top: 5px; width: 16px; }
+.pl3-b .chip::after { top: 11px; width: 10px; opacity: .55; }
+.pl3-logo { height: 32px; width: auto; }
+@keyframes pl3Spin { to { transform: rotate(360deg); } }
+@keyframes pl3Pop { to { transform: scale(1); } }
+@keyframes pl3Gold { to { background: #F5CD7A; } }
+@keyframes pl3Ping { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.6); } }
