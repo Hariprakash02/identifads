@@ -1554,3 +1554,18 @@ body:has(.doc-hero, .post-hero, .page-hero, .hx) .header { margin-bottom: -74px;
 .header .logo { --lh: 34px; width: calc(var(--lh) * 4.73); }
 .header.scrolled .logo { width: calc(var(--lh) * 4.73); }
 @media (max-width: 420px) { .header .logo { --lh: 30px; } }
+
+/* ---- v12: loading screen 2 — big logo lens scans, dots light up, ad pops, wordmark appears ---- */
+.pl2-scene { width: min(60vw, 260px); }
+.pl2-scene svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pl2-ring { fill: rgba(153, 246, 228, .08); stroke: #5EEAD4; stroke-width: 10; }
+.pl2-handle { stroke: #5EEAD4; stroke-width: 13; stroke-linecap: round; fill: none; }
+.pl2-dot { fill: #2A3A52; transform-box: fill-box; transform-origin: center; animation: pl2Dot .4s ease forwards; }
+.pl2-dot.gold { animation: pl2Gold .6s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.pl2-lens { transform-box: view-box; transform-origin: 84px 80px; animation: pl2Scan 1.5s cubic-bezier(.5, 0, .2, 1) both; }
+.pl2-ad { transform-box: fill-box; transform-origin: 20% 100%; transform: scale(0); opacity: 0; animation: plAd .5s cubic-bezier(.2, 1.4, .4, 1) 1.75s forwards; }
+.pl2-logo { height: 40px; width: auto; opacity: 0; transform: translateY(8px); animation: pl2Logo .6s ease .5s forwards; }
+@keyframes pl2Dot { to { fill: #5EEAD4; } }
+@keyframes pl2Gold { 60% { transform: scale(1.9); } to { fill: #F5CD7A; transform: scale(1.6); } }
+@keyframes pl2Scan { 0% { transform: rotate(-14deg) translateX(-18px); } 60% { transform: rotate(5deg) translateX(6px); } 100% { transform: rotate(0) translateX(0); } }
+@keyframes pl2Logo { to { opacity: 1; transform: none; } }
