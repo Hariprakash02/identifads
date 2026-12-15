@@ -1438,3 +1438,27 @@ i.fm { background-color: #0F766E; background-image: url("data:image/svg+xml,%3Cs
   .nav-links a { color: #0B1220; }
   .nav-links a:hover { background: #FFF1EC; }
 }
+
+/* ---- v7: cohesive palette — navy + teal brand, coral used ONLY for calls to action ---- */
+.announce { background: var(--night); color: #AEBBCC; border-bottom: 1px solid rgba(255,255,255,.07); font-weight: 500; }
+.announce a { color: #FF9B80; text-decoration: none; font-weight: 600; }
+.announce a:hover { text-decoration: underline; }
+.header { background: rgba(7,13,24,.9); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); border-bottom: 1px solid rgba(255,255,255,.08); }
+.header.scrolled { box-shadow: 0 10px 30px -16px rgba(0,0,0,.6); }
+.nav-links a { color: #AEBBCC; }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-links a.active, .nav-links a[aria-current] { color: #5EEAD4; background: rgba(45,212,191,.14); }
+.menu-btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { background: #fff; }
+@media (max-width: 960px) {
+  .nav-links { background: #0B1424; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 24px 50px -12px rgba(0,0,0,.6); }
+  .nav-links a { color: #C7D1DF; }
+  .nav-links a:hover { background: rgba(255,255,255,.08); }
+}
+/* coral = the complementary accent, used for the main call to action only */
+.header .btn-primary, .hx-intro .btn-primary, .doc-hero .btn-primary, .post-hero .btn-primary, .page-hero .btn-primary { background: var(--coral); border-color: var(--coral); color: #1A0B06; box-shadow: 0 10px 26px -10px rgba(255,122,89,.65); }
+.header .btn-primary:hover, .hx-intro .btn-primary:hover, .doc-hero .btn-primary:hover, .post-hero .btn-primary:hover, .page-hero .btn-primary:hover { background: #FF9276; }
+/* pricing: keep the "Most popular" badge visible, calmer featured card */
+.price { overflow: visible; }
+.price.featured { background: #fff; border: 2px solid var(--accent); }
+.price .badge { z-index: 2; }
