@@ -1421,7 +1421,7 @@ i.fm { background-color: #0F766E; background-image: url("data:image/svg+xml,%3Cs
 .page-hero h1 .grad { background: linear-gradient(90deg, #5EEAD4, #60A5FA); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 
 /* ---- v6: header in the complementary colour (coral vs the teal/navy page) ---- */
-:root { --coral: #FF7A59; --coral-dark: #F0603D; }
+:root { --coral: #F5CD7A; --coral-dark: #E8B95C; }
 .announce { background: var(--coral-dark); color: #0B1220; border-bottom: 0; font-weight: 600; }
 .announce a { color: #0B1220; text-decoration: underline; text-underline-offset: 3px; }
 .header { background: var(--coral); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid rgba(11,18,32,.12); }
@@ -1441,7 +1441,7 @@ i.fm { background-color: #0F766E; background-image: url("data:image/svg+xml,%3Cs
 
 /* ---- v7: cohesive palette — navy + teal brand, coral used ONLY for calls to action ---- */
 .announce { background: var(--night); color: #AEBBCC; border-bottom: 1px solid rgba(255,255,255,.07); font-weight: 500; }
-.announce a { color: #FF9B80; text-decoration: none; font-weight: 600; }
+.announce a { color: #F5CD7A; text-decoration: none; font-weight: 600; }
 .announce a:hover { text-decoration: underline; }
 .header { background: rgba(7,13,24,.9); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); border-bottom: 1px solid rgba(255,255,255,.08); }
 .header.scrolled { box-shadow: 0 10px 30px -16px rgba(0,0,0,.6); }
@@ -1456,8 +1456,8 @@ i.fm { background-color: #0F766E; background-image: url("data:image/svg+xml,%3Cs
   .nav-links a:hover { background: rgba(255,255,255,.08); }
 }
 /* coral = the complementary accent, used for the main call to action only */
-.header .btn-primary, .hx-intro .btn-primary, .doc-hero .btn-primary, .post-hero .btn-primary, .page-hero .btn-primary { background: var(--coral); border-color: var(--coral); color: #1A0B06; box-shadow: 0 10px 26px -10px rgba(255,122,89,.65); }
-.header .btn-primary:hover, .hx-intro .btn-primary:hover, .doc-hero .btn-primary:hover, .post-hero .btn-primary:hover, .page-hero .btn-primary:hover { background: #FF9276; }
+.header .btn-primary, .hx-intro .btn-primary, .doc-hero .btn-primary, .post-hero .btn-primary, .page-hero .btn-primary { background: var(--coral); border-color: var(--coral); color: #1A0B06; box-shadow: 0 10px 26px -10px rgba(245,205,122,.45); }
+.header .btn-primary:hover, .hx-intro .btn-primary:hover, .doc-hero .btn-primary:hover, .post-hero .btn-primary:hover, .page-hero .btn-primary:hover { background: #F9DA94; }
 /* pricing: keep the "Most popular" badge visible, calmer featured card */
 .price { overflow: visible; }
 .price.featured { background: #fff; border: 2px solid var(--accent); }
@@ -1497,7 +1497,7 @@ i.fm { background-color: #0F766E; background-image: url("data:image/svg+xml,%3Cs
 
 /* ---- v9: floating pill header (adaptive colour kept) + original navy top bar ---- */
 .announce { background: var(--night); color: #AEBBCC; border-bottom: 1px solid rgba(255,255,255,.07); font-weight: 500; }
-.announce a { color: #FF9B80; font-weight: 600; text-decoration: none; }
+.announce a { color: #F5CD7A; font-weight: 600; text-decoration: none; }
 .announce a:hover { text-decoration: underline; }
 
 .header, .header.over-light, .header.scrolled { background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 12px 0 0; }
@@ -1516,3 +1516,6 @@ body:has(.doc-hero, .post-hero, .page-hero, .hx) .header { margin-bottom: -74px;
 .header.over-light .nav { box-shadow: 0 8px 22px -12px rgba(11,18,32,.45); }
 
 @media (max-width: 960px) { .nav-links { border-radius: 20px; margin-top: 8px; overflow: hidden; } }
+
+/* soft gold call-to-action text colour */
+.header .btn-primary, .hx-intro .btn-primary, .doc-hero .btn-primary, .post-hero .btn-primary, .page-hero .btn-primary { color: #2A1F06; }
