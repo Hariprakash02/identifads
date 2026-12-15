@@ -1590,3 +1590,23 @@ body:has(.doc-hero, .post-hero, .page-hero, .hx) .header { margin-bottom: -74px;
 @keyframes pl3Pop { to { transform: scale(1); } }
 @keyframes pl3Gold { to { background: #F5CD7A; } }
 @keyframes pl3Ping { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.6); } }
+
+/* ---- v14: loading screen 4 — audience grid scanned by a beam; matches turn gold and get an ad ---- */
+.pl4-frame { position: relative; padding: 18px; width: min(80vw, 360px); }
+.pl4-frame::before, .pl4-frame::after { content: ""; position: absolute; width: 26px; height: 26px; border: 3px solid #5EEAD4; opacity: .9; }
+.pl4-frame::before { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+.pl4-frame::after { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+.pl4-grid { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.pl4-t { position: relative; display: block; aspect-ratio: 1; border-radius: 10px; background: #0F1B2E; border: 1px solid rgba(255,255,255,.06); animation: pl4Flash .5s ease both; }
+.pl4-t::before { content: ""; position: absolute; left: 50%; top: 20%; width: 30%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #2A3A52; }
+.pl4-t::after { content: ""; position: absolute; left: 50%; bottom: 14%; width: 58%; height: 30%; transform: translateX(-50%); border-radius: 60% 60% 6% 6% / 100% 100% 0 0; background: #2A3A52; }
+.pl4-t.hit { animation: pl4Hit .5s ease forwards; }
+.pl4-t.hit::before, .pl4-t.hit::after { background: #0B1220; }
+.pl4-t .chip { position: absolute; left: 55%; bottom: 62%; width: 70%; height: 44%; border-radius: 5px; background: #F5CD7A; transform: scale(0); transform-origin: 20% 100%; animation: plAd .4s cubic-bezier(.2,1.4,.4,1) forwards; z-index: 2; box-shadow: 0 4px 10px -4px rgba(0,0,0,.6); }
+.pl4-t .chip::before, .pl4-t .chip::after { content: ""; position: absolute; left: 14%; height: 14%; border-radius: 2px; background: #0B1220; }
+.pl4-t .chip::before { top: 26%; width: 56%; }
+.pl4-t .chip::after { top: 54%; width: 36%; opacity: .55; }
+.pl4-beam { position: absolute; top: -10px; bottom: -10px; left: 0; width: 46px; margin-left: -23px; background: linear-gradient(90deg, transparent, rgba(94,234,212,.55) 50%, transparent); border-radius: 30px; box-shadow: 0 0 24px rgba(94,234,212,.5); animation: pl4Beam 1.9s cubic-bezier(.45,.05,.4,1) forwards; pointer-events: none; }
+@keyframes pl4Beam { from { left: 0; } to { left: 100%; } }
+@keyframes pl4Flash { 0% { background: #0F1B2E; } 40% { background: rgba(94,234,212,.4); border-color: #5EEAD4; } 100% { background: #12233A; border-color: rgba(94,234,212,.25); } }
+@keyframes pl4Hit { 0% { background: #0F1B2E; } 100% { background: #F5CD7A; border-color: #F5CD7A; } }
