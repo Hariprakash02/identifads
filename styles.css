@@ -1419,3 +1419,22 @@ i.fm { background-color: #0F766E; background-image: url("data:image/svg+xml,%3Cs
 
 .page-hero > .ph { position: absolute; opacity: .9; }
 .page-hero h1 .grad { background: linear-gradient(90deg, #5EEAD4, #60A5FA); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* ---- v6: header in the complementary colour (coral vs the teal/navy page) ---- */
+:root { --coral: #FF7A59; --coral-dark: #F0603D; }
+.announce { background: var(--coral-dark); color: #0B1220; border-bottom: 0; font-weight: 600; }
+.announce a { color: #0B1220; text-decoration: underline; text-underline-offset: 3px; }
+.header { background: var(--coral); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid rgba(11,18,32,.12); }
+.header.scrolled { box-shadow: 0 10px 30px -14px rgba(240,96,61,.55); }
+.nav-links a { color: rgba(11,18,32,.82); font-weight: 600; }
+.nav-links a:hover { color: #0B1220; background: rgba(255,255,255,.35); }
+.nav-links a.active, .nav-links a[aria-current] { color: #fff; background: #0B1220; }
+.header .btn-primary { background: #0B1220; border-color: #0B1220; color: #fff; box-shadow: 0 8px 20px -8px rgba(11,18,32,.5); }
+.header .btn-primary:hover { background: #1B2A44; }
+.menu-btn { background: rgba(11,18,32,.1); border-color: rgba(11,18,32,.25); }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { background: #0B1220; }
+@media (max-width: 960px) {
+  .nav-links { background: #fff; border: 1px solid rgba(11,18,32,.12); box-shadow: 0 24px 50px -12px rgba(11,18,32,.35); }
+  .nav-links a { color: #0B1220; }
+  .nav-links a:hover { background: #FFF1EC; }
+}
