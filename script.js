@@ -35,7 +35,7 @@ const revealEls = $$(".reveal, .reveal-img, #heroVisual");
 const countUp = (el) => {
   const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
   const pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
-  const fmt = (v) => pre + v.toFixed(dec) + suf;
+  const fmt = (v) => pre + (dec === 0 && to >= 1000 ? Math.round(v).toLocaleString("en-IN") : v.toFixed(dec)) + suf;
   if (reduce || to === 0) { el.textContent = fmt(to); return; }
   const t0 = performance.now(), dur = 1400;
   const tick = (t) => {
@@ -66,7 +66,7 @@ if ("IntersectionObserver" in window) {
 // Scroll-linked effects: progress bar, header, parallax, sticky CTA
 const hx = $("[data-hx]");
 const hxPacks = hx ? $$(".hx-pack", hx) : [], hxWords = hx ? $$(".hx-word", hx) : [], hxFl = hx ? $$(".hx-fl", hx) : [];
-const hxBg = ["#E2E8F0", "#CCFBF1", "#F1F5F9", "#ECFEFF"];
+const hxBg = ["#070D18", "#08141F", "#0A1020", "#07161A"];
 const reel = $("#reel-frame");
 const bar = $("#progress"), header = $("#header"), sticky = $("#fab"), toTop = $("#toTop");
 const shapes = $$("[data-speed]");
@@ -146,7 +146,7 @@ function onScroll() {
     intro.style.pointerEvents = u > 0.5 ? "none" : "auto";
     const run = u > 0.55;
     hx.classList.toggle("run", run);
-    sticky.style.setProperty("--hxbg", run ? hxBg[idx] : "var(--bg)");
+    sticky.style.setProperty("--hxbg", run ? hxBg[idx] : hxBg[0]);
     $$(".hx-card", hx).forEach((el, i) => el.classList.toggle("active", run && i === idx));
     $$(".hx-dots i", hx).forEach((el, i) => el.classList.toggle("on", i === idx));
     $("#hxNum").textContent = run ? "0" + (idx + 1) + " / 04" : "00";
@@ -368,4 +368,16 @@ $$(".chip").forEach((chip) => chip.addEventListener("click", () => setTimeout(()
   if (!vids.length || reduce || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.preload = "auto"; e.target.play().catch(() => {}); } else e.target.pause(); }), { threshold: 0.2 });
   vids.forEach((v) => io.observe(v));
+})();
+
+// Spotlight glow follows the cursor on cards
+(() => {
+  if (reduce || !matchMedia("(hover: hover)").matches) return;
+  $$(".card, .stat, .price, .case-card").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
 })();
