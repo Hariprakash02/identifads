@@ -1462,3 +1462,35 @@ i.fm { background-color: #0F766E; background-image: url("data:image/svg+xml,%3Cs
 .price { overflow: visible; }
 .price.featured { background: #fff; border: 2px solid var(--accent); }
 .price .badge { z-index: 2; }
+
+/* ---- v8: adaptive header — soft white over dark areas, navy over white areas ---- */
+.announce { background: #E8F3F1; color: #35505A; border-bottom: 1px solid #D5E7E3; font-weight: 500; }
+.announce a { color: #0B5F58; font-weight: 700; }
+.header { transition: background-color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
+.header .logo img { transition: opacity .25s; }
+
+/* default = over dark hero -> soft white header */
+.header { background: rgba(255,255,255,.94); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); border-bottom: 1px solid #E3EAF0; box-shadow: 0 8px 28px -20px rgba(11,18,32,.35); }
+.nav-links a { color: #4A5668; }
+.nav-links a:hover { color: #0B1220; background: #F0F4F8; }
+.nav-links a.active, .nav-links a[aria-current] { color: #0B5F58; background: #E3F3F0; }
+.menu-btn { background: #F0F4F8; border-color: #DDE5EC; }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { background: #0B1220; }
+@media (max-width: 960px) {
+  .nav-links { background: #fff; border: 1px solid #E3EAF0; box-shadow: 0 24px 50px -12px rgba(11,18,32,.25); }
+  .nav-links a { color: #1B2638; }
+  .nav-links a:hover { background: #F0F4F8; }
+}
+
+/* over a white / light area -> current navy header */
+.header.over-light { background: rgba(7,13,24,.92); border-bottom: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px -16px rgba(0,0,0,.55); }
+.header.over-light .nav-links a { color: #AEBBCC; }
+.header.over-light .nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.header.over-light .nav-links a.active, .header.over-light .nav-links a[aria-current] { color: #5EEAD4; background: rgba(45,212,191,.14); }
+.header.over-light .menu-btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); }
+.header.over-light .menu-btn span, .header.over-light .menu-btn span::before, .header.over-light .menu-btn span::after { background: #fff; }
+@media (max-width: 960px) {
+  .header.over-light .nav-links { background: #0B1424; border-color: rgba(255,255,255,.1); box-shadow: 0 24px 50px -12px rgba(0,0,0,.6); }
+  .header.over-light .nav-links a { color: #C7D1DF; }
+  .header.over-light .nav-links a:hover { background: rgba(255,255,255,.08); }
+}

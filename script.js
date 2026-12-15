@@ -381,3 +381,47 @@ $$(".chip").forEach((chip) => chip.addEventListener("click", () => setTimeout(()
     });
   });
 })();
+
+// Adaptive header: soft white over dark areas, navy over white/light areas
+(() => {
+  const header = document.getElementById("header");
+  if (!header) return;
+  const img = header.querySelector(".logo img");
+  const lightSrc = img ? img.getAttribute("src").replace("logo-dark.svg", "logo.svg") : "";
+  const darkSrc = lightSrc.replace("logo.svg", "logo-dark.svg");
+  const lum = (rgb) => {
+    const m = rgb.match(/[\d.]+/g);
+    if (!m) return null;
+    const [r, g, b] = m.map(Number), a = m.length > 3 ? +m[3] : 1;
+    if (a < 0.2) return null;
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  };
+  const under = () => {
+    const y = header.getBoundingClientRect().bottom + 4;
+    let el = document.elementFromPoint(innerWidth / 2, Math.min(y, innerHeight - 1));
+    while (el && el !== document.documentElement) {
+      // only section-level backgrounds count (photos/cards inside a section do not)
+      if (/^(SECTION|FOOTER|ARTICLE|HEADER|MAIN)$/.test(el.tagName) || el.classList.contains("hx-sticky")) {
+        const l = lum(getComputedStyle(el).backgroundColor);
+        if (l !== null) return l;
+      }
+      el = el.parentElement;
+    }
+    return 1;
+  };
+  let busy = false, last = null;
+  const apply = () => {
+    busy = false;
+    const overLight = under() > 0.55;
+    if (overLight === last) return;
+    last = overLight;
+    header.classList.toggle("over-light", overLight);
+    if (img && lightSrc) img.setAttribute("src", overLight ? darkSrc : lightSrc);
+  };
+  const tick = () => { if (!busy) { busy = true; requestAnimationFrame(apply); } };
+  addEventListener("scroll", tick, { passive: true });
+  addEventListener("resize", tick);
+  addEventListener("load", tick);
+  [300, 1200, 2200].forEach((t) => setTimeout(tick, t)); // after the preloader clears
+  tick();
+})();
