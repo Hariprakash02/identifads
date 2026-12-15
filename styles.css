@@ -1519,3 +1519,33 @@ body:has(.doc-hero, .post-hero, .page-hero, .hx) .header { margin-bottom: -74px;
 
 /* soft gold call-to-action text colour */
 .header .btn-primary, .hx-intro .btn-primary, .doc-hero .btn-primary, .post-hero .btn-primary, .page-hero .btn-primary { color: #2A1F06; }
+
+/* ---- v10: loading screen — a magnifier searches the crowd, finds the right people, ads pop up ---- */
+.preloader { background: var(--night, #070D18); color: #fff; align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center; }
+.preloader::before { display: none; }
+.pl-scene { width: min(88vw, 520px); }
+.pl-scene svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pl-person .p-head, .pl-person .p-body { fill: #2A3A52; }
+.pl-person.hit .p-head, .pl-person.hit .p-body { animation: plHit .35s ease forwards; }
+.pl-ad { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); opacity: 0; }
+.pl-ad.hit { animation: plAd .45s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.pl-lens { animation: plLens 1.8s cubic-bezier(.65, 0, .3, 1) forwards; }
+.pl-lens circle { fill: rgba(153, 246, 228, .1); stroke: #99F6E4; stroke-width: 6; }
+.pl-lens line { stroke: #99F6E4; stroke-width: 9; stroke-linecap: round; }
+.pl-meta { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.pl-brand { font-family: var(--font-head); font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em; color: #fff; }
+.pl-msg { font-size: .9rem; color: #AEBBCC; letter-spacing: .02em; }
+.pl-line { width: min(60vw, 280px); margin: 0; background: rgba(255, 255, 255, .14); }
+.pl-line i { background: linear-gradient(90deg, #2DD4BF, #F5CD7A); }
+.pl-count { font-size: 1rem; line-height: 1; letter-spacing: 0; color: #AEBBCC; font-family: var(--font-body); font-weight: 600; }
+.pl-count span { color: #F5CD7A; }
+@keyframes plLens {
+  0% { transform: translate(40px, 100px); }
+  26% { transform: translate(128px, 100px); }
+  40% { transform: translate(128px, 100px); }
+  66% { transform: translate(300px, 100px); }
+  80% { transform: translate(300px, 100px); }
+  100% { transform: translate(386px, 100px); }
+}
+@keyframes plHit { to { fill: #2DD4BF; } }
+@keyframes plAd { to { transform: scale(1); opacity: 1; } }

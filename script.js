@@ -5,8 +5,9 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Preloader counter
 const pl = $("#preloader");
 function ready() { document.body.classList.add("ready"); if (pl) setTimeout(() => pl.remove(), 1000); }
-if (pl && !reduce) {
-  const num = $("#plNum"), plBar = $("#plBar"), t0 = performance.now(), dur = 1100;
+let plSeen = false; try { plSeen = sessionStorage.getItem("plSeen") === "1"; sessionStorage.setItem("plSeen", "1"); } catch (e) {}
+if (pl && !reduce && !plSeen) {
+  const num = $("#plNum"), plBar = $("#plBar"), t0 = performance.now(), dur = 2300;
   const step = (t) => {
     const p = Math.min((t - t0) / dur, 1), v = Math.round(p * 100);
     num.textContent = v; plBar.style.width = v + "%";
